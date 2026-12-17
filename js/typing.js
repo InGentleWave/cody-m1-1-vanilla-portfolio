@@ -3,7 +3,7 @@
 // 예: ㅇ → 아 → 안 → 안ㄴ → 안녀 → 안녕 → 안녕ㅎ → 안녕하 → 안녕핫 → 안녕하세 …
 (() => {
   const KEY_DELAY_MIN = 60; // 키 한 번 사이 최소 ms
-  const KEY_DELAY_MAX = 140; // 키 한 번 사이 최대 ms
+  const KEY_DELAY_MAX = 100; // 키 한 번 사이 최대 ms
   const PAUSE_AFTER_BREAK = 250; // 공백·문장부호 뒤에 쉬는 ms
   const BREAK_CHARS = [' ', ',', '.', '!', '?'];
 
