@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="코디세이에서 웹 기초를 배우는 InGentleWave의 자기소개 페이지">
+  <title>InGentleWave | 포트폴리오</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/scroll.js" defer></script>
+  <script src="js/typing.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/form.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <nav class="nav" aria-label="주 메뉴">
+      <a class="nav-logo" href="#hero">InGentleWave</a>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a class="nav-link" href="#about">About</a></li>
+        <li><a class="nav-link" href="#skills">Skills</a></li>
+        <li><a class="nav-link" href="#projects">Projects</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="다크 모드로 전환">
+          <span class="theme-toggle-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="icon-button hamburger" id="hamburger" type="button" aria-label="메뉴 열기" aria-controls="nav-menu" aria-expanded="false">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <p class="hero-eyebrow">반갑습니다 👋</p>
+        <h1 class="hero-title" id="typing-text" data-text="안녕하세요, 김인섭입니다.">안녕하세요, 김인섭입니다.</h1>
+        <p class="hero-subtitle">차근차근 웹을 배우고 있습니다.</p>
+        <a class="button button-primary" href="#projects">프로젝트 보기</a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title reveal">About</h2>
+        <div class="about-inner reveal">
+          <img class="about-image" src="images/profile.svg" alt="InGentleWave 프로필 이미지" width="200" height="200">
+          <div class="about-text">
+            <p>코디세이에서 라이브러리 없이 HTML, CSS, JavaScript를 기초부터 익히고 있습니다.</p>
+            <p>이 페이지도 프레임워크 없이 만들었습니다. 화면이 어떻게 그려지고, 사용자의 클릭이 어떻게 화면 변화로 이어지는지 하나씩 이해하는 것이 지금의 목표입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <h2 class="section-title reveal">Skills</h2>
+        <ul class="skill-list reveal">
+          <li class="skill-item">HTML</li>
+          <li class="skill-item">CSS</li>
+          <li class="skill-item">JavaScript</li>
+          <li class="skill-item">Git · GitHub</li>
+          <li class="skill-item">VS Code</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section-title reveal">Projects</h2>
+        <p class="section-desc reveal">GitHub에서 최근에 수정한 저장소를 불러옵니다.</p>
+
+        <div class="filter-list hidden" id="project-filters" role="group" aria-label="언어별 필터"></div>
+
+        <div class="project-status" id="project-loading">
+          <span class="spinner" aria-hidden="true"></span>
+          <p>로딩 중...</p>
+        </div>
+        <div class="project-status hidden" id="project-error" role="alert">
+          <p>프로젝트를 불러올 수 없습니다.</p>
+          <button class="button button-primary" id="project-retry" type="button">다시 시도</button>
+        </div>
+        <div class="project-status hidden" id="project-empty">
+          <p>표시할 프로젝트가 없습니다.</p>
+        </div>
+
+        <div class="project-grid hidden" id="project-list"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <h2 class="section-title reveal">Contact</h2>
+        <form class="contact-form reveal" id="contact-form" novalidate>
+          <div class="form-field">
+            <label for="name">이름</label>
+            <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error">
+            <p class="form-error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="email">이메일</label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error">
+            <p class="form-error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="form-field">
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+            <p class="form-error" id="message-error" aria-live="polite"></p>
+          </div>
+          <button class="button button-primary" id="form-submit" type="submit">보내기</button>
+          <p class="form-result hidden" id="form-result" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 InGentleWave. All rights reserved.</p>
+      <a class="footer-link" href="https://github.com/InGentleWave" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scroll-top" type="button" aria-label="맨 위로 이동">↑</button>
+</body>
+</html>
