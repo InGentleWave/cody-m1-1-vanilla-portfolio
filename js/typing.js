@@ -132,7 +132,6 @@
 
   const render = () => {
     title.textContent = state.step < 0 ? '' : steps[state.step];
-    title.classList.toggle('typing', state.step < steps.length - 1);
   };
 
   const setState = (changes) => {
@@ -161,6 +160,7 @@
 
   // 타이핑 중 화면 낭독기가 조각난 글자를 읽지 않도록 완성 문구를 알려 준다
   title.setAttribute('aria-label', fullText);
+  title.classList.add('typing'); // 커서 표시. 다 친 뒤에도 계속 깜박이도록 떼지 않는다
   render();
   setTimeout(typeNext, getDelay());
 })();

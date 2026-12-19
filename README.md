@@ -67,7 +67,7 @@ images/         프로필 이미지
 
 - [x] 시스템 다크 모드 감지 (`prefers-color-scheme`)
 - [x] 프로젝트 언어별 필터링 (`array.filter()`)
-- [x] Hero 타이핑 효과: 두벌식 키보드로 치는 것처럼 자모 단위로 보입니다(ㅇ → 아 → 안 → 안ㄴ → 안녀 → 안녕). 문구는 `index.html`의 `#typing-text` 글자만 바꾸면 됩니다.
+- [x] Hero 타이핑 효과: 두벌식 키보드로 치는 것처럼 자모 단위로 보입니다(ㅇ → 아 → 안 → 안ㄴ → 안녀 → 안녕). 다 친 뒤에도 커서가 계속 깜박입니다. 문구는 `index.html`의 `#typing-text` 글자만 바꾸면 됩니다.
 - [x] 폼 실제 전송: EmailJS REST API(`fetch`)로 구현, SDK 스크립트는 쓰지 않음
 
 ### EmailJS 설정 방법

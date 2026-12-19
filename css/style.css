@@ -322,7 +322,7 @@ section {
   line-height: 1.3;
 }
 
-/* 타이핑 중 커서 */
+/* 타이핑 중 커서 (끝난 뒤에도 계속 깜박임) */
 .hero-title.typing::after {
   content: "|";
   margin-left: 2px;
@@ -766,5 +766,9 @@ section {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .hero-title.typing::after {
+    animation: none;
   }
 }
