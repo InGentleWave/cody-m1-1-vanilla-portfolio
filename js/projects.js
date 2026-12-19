@@ -1,7 +1,7 @@
 // Projects: GitHub API 호출 → 로딩/성공/에러/빈 상태 변경 → 섹션 렌더링 변경
 (() => {
-  const API_URL = 'https://api.github.com/users/InGentleWave/repos?sort=updated&per_page=6';
-  const CACHE_KEY = 'github-repos';
+  const API_URL = 'https://api.github.com/users/InGentleWave/repos?sort=updated';//+'&per_page=6';
+  // const CACHE_KEY = 'github-repos';
   const ALL = '전체';
   const NO_LANGUAGE = '기타';
 
@@ -77,14 +77,14 @@
     render();
   };
 
-  const readCache = () => {
-    try {
-      const cached = sessionStorage.getItem(CACHE_KEY);
-      return cached ? JSON.parse(cached) : null;
-    } catch (error) {
-      return null;
-    }
-  };
+  // const readCache = () => {
+  //   try {
+  //     const cached = sessionStorage.getItem(CACHE_KEY);
+  //     return cached ? JSON.parse(cached) : null;
+  //   } catch (error) {
+  //     return null;
+  //   }
+  // };
 
   const applyRepos = (repos) => {
     // 포크한 저장소는 뺀다 (ADR-008)
@@ -97,12 +97,13 @@
   };
 
   // useCache가 true면 sessionStorage 저장값을 먼저 쓴다 (레이트 리밋 대비)
-  const loadRepos = async ({ useCache }) => {
-    const cached = useCache ? readCache() : null;
-    if (cached) {
-      applyRepos(cached);
-      return;
-    }
+  const loadRepos = async () => {
+  // const loadRepos = async ({ useCache }) => {
+    // const cached = useCache ? readCache() : null;
+    // if (cached) {
+    //   applyRepos(cached);
+    //   return;
+    // }
 
     setState({ status: 'loading' });
 
@@ -113,7 +114,7 @@
         throw new Error(`GitHub API 응답 오류: ${response.status}`);
       }
       const repos = await response.json();
-      sessionStorage.setItem(CACHE_KEY, JSON.stringify(repos));
+      // sessionStorage.setItem(CACHE_KEY, JSON.stringify(repos));
       applyRepos(repos);
     } catch (error) {
       console.error(error);
@@ -123,7 +124,8 @@
 
   // 재시도는 저장값을 무시하고 새로 호출한다
   retryButton.addEventListener('click', () => {
-    loadRepos({ useCache: false });
+    loadRepos();
+    // loadRepos({ useCache: false });
   });
 
   // 보너스: 언어 필터 클릭 → 필터 상태 변경 → 목록 변경
@@ -135,5 +137,6 @@
     setState({ filter: button.dataset.language });
   });
 
-  loadRepos({ useCache: true });
+  loadRepos();
+  // loadRepos({ useCache: true });
 })();
