@@ -34,7 +34,11 @@
     fieldNames.forEach((field) => {
       const message = state.errors[field];
       errorBoxes[field].textContent = message;
-      inputs[field].classList.toggle('is-invalid', Boolean(message));
+      if (message) {
+        inputs[field].classList.add('is-invalid');
+      } else {
+        inputs[field].classList.remove('is-invalid');
+      }
       inputs[field].setAttribute('aria-invalid', String(Boolean(message)));
     });
 
