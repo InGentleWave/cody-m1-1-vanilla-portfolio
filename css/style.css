@@ -14,7 +14,7 @@
   --color-accent: #a8c5b4;
   --color-chip: #fde4cf;
   --color-border: #eadccd;
-  --color-header-bg: rgba(251, 246, 239, 0.95);
+  --color-header-bg: rgba(255, 255, 255, 0.95);
   --color-error: #c0392b;
   --color-success: #3d8b5f;
   --shadow-card: 0 6px 18px rgba(122, 92, 68, 0.12);
@@ -58,7 +58,8 @@
   --color-accent: #9cbfae;
   --color-chip: #4e4357;
   --color-border: #4e4357;
-  --color-header-bg: rgba(43, 37, 48, 0.95);
+  /* --color-header-bg: rgba(43, 37, 48, 0.95); */
+  --color-header-bg: rgba(61, 53, 68, 0.95);
   --color-error: #ff8a80;
   --color-success: #8fd5a6;
   --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.35);
