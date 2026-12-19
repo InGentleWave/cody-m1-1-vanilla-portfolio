@@ -51,6 +51,7 @@ images/         프로필 이미지
 | --- | --- | --- |
 | 네비게이션 배경 변경 | 스크롤 60px 이상 | `js/nav.js` `NAV_SCROLL_THRESHOLD` |
 | 스크롤 탑 버튼 표시 | 스크롤 300px 이상 | `js/scroll.js` `SCROLL_TOP_THRESHOLD` |
+| 연락 버튼 표시 | 스크롤 탑 버튼과 함께 표시, Contact가 화면 절반까지 올라오거나 페이지 맨 아래면 숨김 | `js/scroll.js` `isAtContact` |
 | 스크롤 애니메이션 임계값 | `threshold: 0.2` | `js/scroll.js` `REVEAL_THRESHOLD` |
 
 스크롤 애니메이션은 섹션이 화면에 **들어올 때마다 반복**됩니다. 화면에서 나가면 처음 상태로 돌아갑니다.

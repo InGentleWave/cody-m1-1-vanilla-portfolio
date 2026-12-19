@@ -610,7 +610,9 @@ section {
 /* =========================================================
    12. 스크롤 탑 버튼 (300px 이상에서 .show)
    ========================================================= */
-.scroll-top {
+.scroll-top,
+.contact-shortcut {
+/* .scroll-top { */
   position: fixed;
   right: var(--space-md);
   bottom: var(--space-md);
@@ -630,14 +632,34 @@ section {
   transition: opacity var(--transition), visibility var(--transition), transform var(--transition), background-color var(--transition);
 }
 
-.scroll-top.show {
+.scroll-top.show,
+.contact-shortcut.show {
+/* .scroll-top.show { */
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
-.scroll-top:hover {
+.scroll-top:hover,
+.contact-shortcut:hover {
+/* .scroll-top:hover { */
   background-color: var(--color-primary-strong);
+}
+/* 탑 버튼은 연락 버튼 위로 */
+.scroll-top {
+  bottom: calc(var(--space-md) + 3rem + var(--space-sm));
+}
+
+/* Contact에서는 숨은 연락 버튼 자리로 내려간다 (버튼 높이 + 간격) */
+.scroll-top.show.lowered {
+  transform: translateY(calc(3rem + var(--space-sm)));
+}
+
+.contact-shortcut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
 }
 
 /* =========================================================
@@ -726,9 +748,14 @@ section {
     gap: var(--space-xl);
   }
 
-  .scroll-top {
+  .scroll-top,
+  .contact-shortcut {
     right: var(--space-lg);
     bottom: var(--space-lg);
+  }
+
+  .scroll-top {
+    bottom: calc(var(--space-lg) + 3rem + var(--space-sm));
   }
 }
 
