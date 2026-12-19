@@ -87,7 +87,7 @@
   // };
 
   const applyRepos = (repos) => {
-    // 포크한 저장소는 뺀다 (ADR-008)
+    // 포크한 저장소는 뺀다 (ADR-011)
     const ownRepos = repos.filter((repo) => !repo.fork);
     if (ownRepos.length === 0) {
       setState({ status: 'empty', repos: [], filter: ALL });
@@ -96,7 +96,7 @@
     }
   };
 
-  // useCache가 true면 sessionStorage 저장값을 먼저 쓴다 (레이트 리밋 대비)
+  // 결과를 저장하지 않고 페이지를 열 때마다 호출한다 (ADR-011)
   const loadRepos = async () => {
   // const loadRepos = async ({ useCache }) => {
     // const cached = useCache ? readCache() : null;
@@ -122,7 +122,7 @@
     }
   };
 
-  // 재시도는 저장값을 무시하고 새로 호출한다
+  // 재시도 클릭 → API를 새로 호출한다
   retryButton.addEventListener('click', () => {
     loadRepos();
     // loadRepos({ useCache: false });

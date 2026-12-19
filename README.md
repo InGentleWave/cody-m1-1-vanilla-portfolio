@@ -15,7 +15,7 @@
 
 - HTML5 시맨틱 태그 (`header`, `nav`, `main`, `section`, `article`, `footer`)
 - CSS3: CSS 변수(`:root`, `[data-theme="dark"]`), Flexbox, Grid(`auto-fit` + `minmax`), 미디어 쿼리(768px, 1024px), 모바일 퍼스트
-- JavaScript(ES6+): `fetch` + `async/await`, `IntersectionObserver`, `localStorage`, `sessionStorage`, 템플릿 리터럴, 구조분해 할당, `map`/`filter`/`forEach`
+- JavaScript(ES6+): `fetch` + `async/await`, `IntersectionObserver`, `localStorage`, 템플릿 리터럴, 구조분해 할당, `map`/`filter`/`forEach`
 - 개발 도구: VS Code + Live Server, Git/GitHub, GitHub Pages
 - 외부 라이브러리 없음
 
@@ -60,7 +60,7 @@ images/         프로필 이미지
 
 - 부드러운 스크롤: 메뉴 클릭 시 `preventDefault()` 후 `scrollIntoView({ behavior: 'smooth' })`. 고정 헤더에 제목이 가려지지 않게 `section`에 `scroll-margin-top`을 줬습니다. 주소창의 `#hash`는 바뀌지 않습니다.
 - 다크 모드: 처음에는 시스템 설정(`prefers-color-scheme`)을 따르고, 토글로 바꾸면 `localStorage`에 저장해 새로고침 후에도 유지됩니다.
-- GitHub API: `?sort=updated&per_page=6`으로 최근 수정한 저장소 6개를 불러오고 포크 저장소는 뺍니다. 결과를 `sessionStorage`에 저장해 새로고침 때 다시 호출하지 않습니다(시간당 60회 제한 대비). 403을 포함한 실패 응답은 에러 상태로 보여 주고, "다시 시도"는 저장값을 무시하고 새로 호출합니다.
+- GitHub API: `?sort=updated`로 저장소를 최근 수정한 순서대로 불러오고(GitHub 기본값에 따라 최대 30개) 포크 저장소는 뺍니다. 결과를 저장하지 않으므로 새로고침할 때마다 다시 호출합니다. 인증 없는 호출은 시간당 60회로 제한되니 짧은 시간에 반복해서 새로고침하지 않는 것이 좋습니다. 403을 포함한 실패 응답은 에러 상태로 보여 주고, "다시 시도"를 누르면 새로 호출합니다.
 - 폼 검사: 제출 시 전체 검사, 이메일은 칸을 벗어날 때도 검사, 에러가 표시된 칸은 입력할 때마다 다시 검사합니다. 이메일은 `type="email"`의 `validity` 검사에 더해 도메인에 점이 있는지 한 번 더 확인합니다(`a@b`는 통과하지 않음).
 
 ## 보너스 과제
