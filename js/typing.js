@@ -5,6 +5,8 @@
   const KEY_DELAY_MIN = 60; // 키 한 번 사이 최소 ms
   const KEY_DELAY_MAX = 100; // 키 한 번 사이 최대 ms
   const PAUSE_AFTER_BREAK = 250; // 공백·문장부호 뒤에 쉬는 ms
+  const PAUSE_BEFORE_NEWLINE = 800; // 줄이 바뀌기 직전 커서만 깜박이며 쉬는 ms
+  const PAUSE_AFTER_NEWLINE = 800; // 줄이 바뀐 뒤 커서만 깜박이며 쉬는 ms
   const BREAK_CHARS = [' ', ',', '.', '!', '?'];
 
   // ---------- 한글 음절 분해·조합 ----------
@@ -123,7 +125,8 @@
 
   // ---------- 상태 → 렌더링 ----------
   const title = document.querySelector('#typing-text');
-  const fullText = title.textContent.trim();
+  // 줄바꿈 앞뒤의 소스 들여쓰기 공백은 타이핑 단계에 섞이지 않게 뺀다
+  const fullText = title.textContent.trim().replace(/[ \t]*\n[ \t]*/g, '\n');
   const steps = buildSteps(fullText);
 
   const state = {
@@ -131,7 +134,10 @@
   };
 
   const render = () => {
-    title.textContent = state.step < 0 ? '' : steps[state.step];
+    const text = state.step < 0 ? '' : steps[state.step];
+    title.textContent = text;
+    // 줄바꿈이 쳐지는 순간 1줄 → 2줄로 높이가 늘어난다 (CSS transition)
+    title.classList.toggle('two-lines', text.includes('\n'));
   };
 
   const setState = (changes) => {
@@ -141,6 +147,13 @@
 
   const getDelay = () => {
     const lastChar = state.step < 0 ? '' : steps[state.step].slice(-1);
+    // 다음에 칠 글자가 줄바꿈이면 바뀌기 전에 먼저 쉰다
+    if (steps[state.step + 1]?.endsWith('\n') && lastChar !== '\n') {
+      return PAUSE_BEFORE_NEWLINE;
+    }
+    if (lastChar === '\n') {
+      return PAUSE_AFTER_NEWLINE;
+    }
     if (BREAK_CHARS.includes(lastChar)) {
       return PAUSE_AFTER_BREAK;
     }
@@ -159,7 +172,8 @@
   }
 
   // 타이핑 중 화면 낭독기가 조각난 글자를 읽지 않도록 완성 문구를 알려 준다
-  title.setAttribute('aria-label', fullText);
+  title.setAttribute('aria-label', fullText.replace(/\n/g, ' '));
+  title.setAttribute('data-full', fullText); // CSS가 폭을 미리 잡는 데 쓴다
   title.classList.add('typing'); // 커서 표시. 다 친 뒤에도 계속 깜박이도록 떼지 않는다
   render();
   setTimeout(typeNext, getDelay());
