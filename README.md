@@ -21,16 +21,25 @@
 
 ## 폴더 구조
 
-```
-index.html
-css/style.css
-js/theme.js     다크 모드
-js/nav.js       햄버거 메뉴, 부드러운 스크롤, 네비 배경
-js/scroll.js    스크롤 탑 버튼, 스크롤 애니메이션
-js/projects.js  GitHub API 연동, 언어 필터, 나눠 보기(PC 번호 / 모바일 더 보기)
-js/form.js      폼 유효성 검사, EmailJS 전송
-js/typing.js    Hero 타이핑 효과
-images/         프로필 이미지, README 스크린샷
+```text
+cody-m1-1-vanilla-portfolio/
+├── index.html
+├── README.md
+├── .gitignore
+├── css/
+│   └── style.css
+├── js/
+│   ├── theme.js                # 다크 모드
+│   ├── nav.js                  # 햄버거 메뉴, 부드러운 스크롤, 네비 배경
+│   ├── scroll.js               # 스크롤 탑 버튼, 스크롤 애니메이션
+│   ├── projects.js             # GitHub API 연동, 언어 필터, 나눠 보기(PC 번호 / 모바일 더 보기)
+│   ├── form.js                 # 폼 유효성 검사, EmailJS 전송
+│   └── typing.js               # Hero 타이핑 효과
+└── images/
+    ├── profile.svg             # 프로필 이미지
+    ├── screenshot-desktop.png  # README 스크린샷
+    ├── screenshot-mobile.png
+    └── screenshot-dark.png
 ```
 
 ## 상태 → 렌더링 흐름
