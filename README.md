@@ -9,7 +9,7 @@
 
 | 데스크톱 | 모바일 | 다크 모드 |
 | --- | --- | --- |
-| (추가 예정) | (추가 예정) | (추가 예정) |
+| <img src="images/screenshot-desktop.png" alt="데스크톱 화면" width="400"> | <img src="images/screenshot-mobile.png" alt="모바일 화면" width="160"> | <img src="images/screenshot-dark.png" alt="다크 모드 화면" width="400"> |
 
 ## 사용 기술
 
@@ -30,7 +30,7 @@ js/scroll.js    스크롤 탑 버튼, 스크롤 애니메이션
 js/projects.js  GitHub API 연동, 언어 필터, 나눠 보기(PC 번호 / 모바일 더 보기)
 js/form.js      폼 유효성 검사, EmailJS 전송
 js/typing.js    Hero 타이핑 효과
-images/         프로필 이미지
+images/         프로필 이미지, README 스크린샷
 ```
 
 ## 상태 → 렌더링 흐름
@@ -65,12 +65,52 @@ images/         프로필 이미지
 
 ## 보너스 과제
 
-- [x] 시스템 다크 모드 감지 (`prefers-color-scheme`)
-- [x] 프로젝트 언어별 필터링 (`array.filter()`)
-- [x] Hero 타이핑 효과: 두벌식 키보드로 치는 것처럼 자모 단위로 보입니다(ㅇ → 아 → 안 → 안ㄴ → 안녀 → 안녕). 다 친 뒤에도 커서가 계속 깜박입니다. 문구는 `index.html`의 `#typing-text` 글자만 바꾸면 됩니다.
-- [x] 폼 실제 전송: EmailJS REST API(`fetch`)로 구현, SDK 스크립트는 쓰지 않음
+4종을 모두 구현했습니다. 코드 링크는 커밋 `6899d80` 기준입니다.
 
-### EmailJS 설정 방법
+### 1. 시스템 다크 모드 감지
+
+저장해 둔 테마가 없으면 시스템 설정(`prefers-color-scheme`)을 따릅니다. 토글로 직접 고른 값만 `localStorage`에 저장합니다. 페이지를 연 뒤에 바뀐 시스템 설정은 따라가지 않습니다.
+
+코드:
+
+- 처음 테마 정하기: [`js/theme.js` 8~16행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/js/theme.js#L8-L16)
+- 토글 클릭과 저장: [`js/theme.js` 35~40행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/js/theme.js#L35-L40)
+- 다크 모드 CSS 변수: [`css/style.css` 49~67행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/css/style.css#L49-L67)
+
+### 2. 프로젝트 언어별 필터링
+
+불러온 저장소의 언어로 필터 버튼을 만들고, 버튼을 누르면 `array.filter()`로 목록을 거릅니다. 언어가 없는 저장소는 "기타"로 묶고, 필터를 바꾸면 처음 목록부터 보여 줍니다.
+
+코드:
+
+- 필터 버튼 만들기: [`js/projects.js` 54~62행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/js/projects.js#L54-L62)
+- 목록 거르기: [`js/projects.js` 64~66행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/js/projects.js#L64-L66)
+- 버튼 클릭 처리: [`js/projects.js` 184~191행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/js/projects.js#L184-L191)
+- 필터 영역: [`index.html` 82행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/index.html#L82)
+- 필터 버튼 스타일: [`css/style.css` 418~449행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/css/style.css#L418-L449)
+
+### 3. Hero 타이핑 효과
+
+두벌식 키보드로 치는 것처럼 자모 단위로 보입니다(ㅇ → 아 → 안 → 안ㄴ → 안녀 → 안녕). 다 친 뒤에도 커서가 계속 깜박입니다. 문구는 `index.html`의 `#typing-text` 글자만 바꾸면 됩니다.
+
+코드:
+
+- 타이핑 단계 만들기: [`js/typing.js` 66~124행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/js/typing.js#L66-L124)
+- 렌더링과 타이머: [`js/typing.js` 132~180행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/js/typing.js#L132-L180)
+- 타이핑할 문구: [`index.html` 44~45행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/index.html#L44-L45)
+- 커서와 줄바꿈 스타일: [`css/style.css` 335~356행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/css/style.css#L335-L356)
+
+### 4. 폼 실제 전송
+
+EmailJS REST API를 `fetch`로 호출하며 SDK 스크립트는 쓰지 않습니다. 전송 중에는 버튼을 비활성화하고, 결과에 따라 성공 또는 실패 메시지를 보여 줍니다.
+
+코드:
+
+- EmailJS 설정값: [`js/form.js` 6~11행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/js/form.js#L6-L11)
+- 전송 요청: [`js/form.js` 92~110행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/js/form.js#L92-L110)
+- 제출 처리: [`js/form.js` 113~144행](https://github.com/InGentleWave/cody-m1-1-vanilla-portfolio/blob/6899d804f8fa01abef98ab6861e7b2337dc42b19/js/form.js#L113-L144)
+
+#### EmailJS 설정 방법
 
 1. EmailJS에서 이메일 서비스와 템플릿을 만듭니다. 템플릿 변수는 `{{name}}`, `{{email}}`, `{{message}}`를 씁니다.
 2. `js/form.js`의 `EMAILJS_CONFIG`에 서비스 ID, 템플릿 ID, Public Key를 넣습니다.
